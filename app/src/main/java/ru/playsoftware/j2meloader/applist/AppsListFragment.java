@@ -93,13 +93,13 @@ import ru.woesss.j2me.installer.InstallerDialog;
 public class AppsListFragment extends Fragment implements MenuProvider, AppsListAdapter.OnItemClickListener {
 
 	private final ActivityResultLauncher<Void> openFileLauncher = registerForActivityResult(
-			new ActivityResultContract<Void, Uri>() {
+			new ActivityResultContract<Void, java.util.List<Uri>>() {
 				@NonNull
 				@Override
 				public Intent createIntent(@NonNull Context context, Void input) {
 					Intent i = new Intent(context, FilteredFilePickerActivity.class);
-					i.putExtra(FilePickerActivity.EXTRA_ALLOW_MULTIPLE, false);
-					i.putExtra(FilePickerActivity.EXTRA_SINGLE_CLICK, true);
+					i.putExtra(FilePickerActivity.EXTRA_ALLOW_MULTIPLE, true);
+					i.putExtra(FilePickerActivity.EXTRA_SINGLE_CLICK, false);
 					i.putExtra(FilePickerActivity.EXTRA_ALLOW_CREATE_DIR, false);
 					i.putExtra(FilePickerActivity.EXTRA_MODE, FilePickerActivity.MODE_FILE);
 					String path = preferences.getString(PREF_LAST_PATH, null);
@@ -528,14 +528,40 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 		}
 	}
 
-	private void onActivityResult(Uri uri) {
-		if (uri == null) {
+	private final java.util.ArrayDeque<Uri> installQueue = new java.util.ArrayDeque<>();
+	private boolean installerWatching;
+
+	private void onActivityResult(java.util.List<Uri> uris) {
+		if (uris == null || uris.isEmpty()) {
 			return;
 		}
 		preferences.edit()
-				.putString(PREF_LAST_PATH, uri.getPath())
+				.putString(PREF_LAST_PATH, uris.get(0).getPath())
 				.apply();
-		InstallerDialog.newInstance(uri).show(getParentFragmentManager(), "installer");
+		installQueue.addAll(uris);
+		if (uris.size() > 1) {
+			android.widget.Toast.makeText(requireContext(),
+					uris.size() + " file antre instal", android.widget.Toast.LENGTH_SHORT).show();
+		}
+		showNextInstaller();
+	}
+
+	private void showNextInstaller() {
+		if (getParentFragmentManager().findFragmentByTag("installer") != null) {
+			if (!installerWatching) {
+				installerWatching = true;
+				new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+					installerWatching = false;
+					showNextInstaller();
+				}, 700);
+			}
+			return;
+		}
+		Uri next = installQueue.poll();
+		if (next != null) {
+			InstallerDialog.newInstance(next).show(getParentFragmentManager(), "installer");
+			showNextInstaller();
+		}
 	}
 
 	private static class SortAdapter extends ArrayAdapter<String> {
