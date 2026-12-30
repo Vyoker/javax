@@ -40,6 +40,7 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 
 	private final OnItemClickListener itemClickListener;
 	private int layout = LAYOUT_TYPE_LIST;
+	private int selectedPosition = 0;
 
 	AppsListAdapter(OnItemClickListener onItemClickListener) {
 		super(new DiffUtil.ItemCallback<>() {
@@ -78,6 +79,7 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 	@Override
 	public void onBindViewHolder(@NonNull AppViewHolder holder, int position) {
 		holder.onBind(getItem(position));
+		holder.itemView.setSelected(position == selectedPosition);
 	}
 
 	void setLayout(int layout) {
@@ -103,8 +105,26 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 			itemView.setOnClickListener(v -> {
 				AppsListAdapter adapter = (AppsListAdapter) getBindingAdapter();
 				if (adapter != null) {
-					AppItem item = adapter.getItem(getLayoutPosition());
-					itemClickListener.onClick(item);
+					int pos = getLayoutPosition();
+					if (pos != adapter.selectedPosition) {
+						int old = adapter.selectedPosition;
+						adapter.selectedPosition = pos;
+						adapter.notifyItemChanged(old);
+						adapter.notifyItemChanged(pos);
+					} else {
+						itemClickListener.onClick(adapter.getItem(pos));
+					}
+				}
+			});
+			itemView.setOnFocusChangeListener((v, hasFocus) -> {
+				if (hasFocus) {
+					AppsListAdapter adapter = (AppsListAdapter) getBindingAdapter();
+					if (adapter != null && getLayoutPosition() != adapter.selectedPosition) {
+						int old = adapter.selectedPosition;
+						adapter.selectedPosition = getLayoutPosition();
+						adapter.notifyItemChanged(old);
+						adapter.notifyItemChanged(adapter.selectedPosition);
+					}
 				}
 			});
 			itemView.setOnCreateContextMenuListener(itemClickListener);

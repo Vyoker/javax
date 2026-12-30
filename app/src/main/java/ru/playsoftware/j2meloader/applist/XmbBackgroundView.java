@@ -24,12 +24,12 @@ public class XmbBackgroundView extends View {
         int w = getWidth(), h = getHeight();
         canvas.drawColor(Color.rgb(7, 11, 20));
         float t = (System.currentTimeMillis() - start) / 1000f;
-        int[] colors = {Color.argb(90, 0, 229, 255), Color.argb(60, 255, 45, 149), Color.argb(45, 255, 213, 0)};
+        int[] colors = {Color.argb(46, 0, 229, 255), Color.argb(30, 255, 45, 149), Color.argb(22, 255, 213, 0)};
         for (int i = 0; i < 3; i++) {
             path.reset();
             float base = h * (0.32f + i * 0.16f);
             for (int x = 0; x <= w; x += 16) {
-                float y = base + (float) Math.sin(x * 0.008f + t * (0.7f + i * 0.25f) + i * 1.7f) * h * 0.045f;
+                float y = base + (float) Math.sin(x * 0.008f + t * (0.22f + i * 0.08f) + i * 1.7f) * h * 0.045f;
                 if (x == 0) path.moveTo(x, y); else path.lineTo(x, y);
             }
             paint.setStyle(Paint.Style.STROKE);

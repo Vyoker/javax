@@ -43,7 +43,7 @@ public class GlassChamferDrawable extends Drawable {
         float cut = Math.min(18f, (b - t) * 0.32f);
         Path p = chamferPath(l, t, r, b, cut);
         fill.setStyle(Paint.Style.FILL);
-        fill.setColor(active ? Color.argb(56, 0, 229, 255) : Color.argb(34, 16, 28, 48));
+        fill.setColor(active ? Color.argb(72, 0, 229, 255) : Color.argb(34, 16, 28, 48));
         canvas.drawPath(p, fill);
         if (active) {
             // pantulan glass menyapu permukaan
@@ -64,7 +64,7 @@ public class GlassChamferDrawable extends Drawable {
             // ular neon cyan solid satu warna, mengikuti perimeter sudut potong
             PathMeasure measure = new PathMeasure(p, true);
             float len = measure.getLength();
-            float seg = len * 0.28f;
+            float seg = len * 0.42f;
             float offset = (System.currentTimeMillis() % 1800) / 1800f * len;
             stroke.setStrokeWidth(3.4f);
             stroke.setColor(Color.rgb(0, 229, 255));

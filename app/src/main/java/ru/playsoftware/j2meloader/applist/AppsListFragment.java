@@ -178,6 +178,12 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 		GlassChamferDrawable catGlass = new GlassChamferDrawable();
 		catGlass.setActive(true);
 		binding.catSemua.setBackground(catGlass);
+		binding.catSemua.post(new Runnable() {
+			@Override public void run() {
+				catGlass.invalidateSelf();
+				binding.catSemua.postDelayed(this, 50);
+			}
+		});
 		View.OnClickListener soon = v -> Toast.makeText(requireContext(),
 				"Hadir di tahap berikutnya", Toast.LENGTH_SHORT).show();
 		binding.catFavorit.setOnClickListener(soon);
