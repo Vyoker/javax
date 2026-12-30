@@ -6,8 +6,8 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:background="?android:selectableItemBackground"
-    android:paddingVertical="5dp"
+    android:layout_margin="4dp"
+    android:paddingVertical="10dp"
     android:paddingHorizontal="2dp"
     android:focusable="true"
     tools:showIn="@layout/fragment_appslist">
@@ -25,6 +25,7 @@
         android:layout_height="wrap_content"
         android:textAppearance="?android:textAppearance"
         android:gravity="center"
+        android:textColor="#FFFFFF"
         android:textSize="15sp"
         android:textStyle="bold"
         tools:text="Example MIDlet Name" />

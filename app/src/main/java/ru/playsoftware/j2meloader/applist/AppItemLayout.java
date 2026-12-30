@@ -26,17 +26,46 @@ import androidx.appcompat.widget.LinearLayoutCompat;
 
 public class AppItemLayout extends LinearLayoutCompat {
 	private AppItemMenuInfo menuInfo;
+	private final GlassChamferDrawable glass = new GlassChamferDrawable();
+	private final Runnable animator = new Runnable() {
+		@Override public void run() {
+			if (glass.isActive()) { glass.invalidateSelf(); postDelayed(this, 50); }
+		}
+	};
 
 	public AppItemLayout(@NonNull Context context) {
 		super(context);
+		init();
 	}
 
 	public AppItemLayout(@NonNull Context context, @Nullable AttributeSet attrs) {
 		super(context, attrs);
+		init();
 	}
 
 	public AppItemLayout(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
 		super(context, attrs, defStyleAttr);
+		init();
+	}
+
+	private void init() {
+		setBackground(glass);
+		setFocusable(true);
+	}
+
+	@Override
+	protected void drawableStateChanged() {
+		super.drawableStateChanged();
+		boolean active = isFocused() || isPressed() || isSelected();
+		glass.setActive(active);
+		removeCallbacks(animator);
+		if (active) post(animator);
+	}
+
+	@Override
+	protected void onDetachedFromWindow() {
+		removeCallbacks(animator);
+		super.onDetachedFromWindow();
 	}
 
 	@Override

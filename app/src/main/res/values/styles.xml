@@ -8,7 +8,9 @@
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
         <item name="android:navigationBarColor" tools:targetApi="lollipop">@color/primary</item>
         <item name="android:colorBackground">@color/background</item>
-        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowBackground">#070B14</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#9FB3C8</item>
         <item name="buttonStyle">@style/ButtonStyle</item>
         <item name="bg_config_card">@drawable/bg_config_card</item>
         <item name="textColorPrimary">@color/text_primary</item>

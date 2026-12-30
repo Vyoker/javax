@@ -175,6 +175,16 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 				layoutManager.setSpanCount(configuration.screenWidthDp / 90);
 			}
 		});
+		GlassChamferDrawable catGlass = new GlassChamferDrawable();
+		catGlass.setActive(true);
+		binding.catSemua.setBackground(catGlass);
+		View.OnClickListener soon = v -> Toast.makeText(requireContext(),
+				"Hadir di tahap berikutnya", Toast.LENGTH_SHORT).show();
+		binding.catFavorit.setOnClickListener(soon);
+		binding.catTerakhir.setOnClickListener(soon);
+		binding.catKoleksi.setOnClickListener(soon);
+		binding.catAtur.setOnClickListener(v ->
+				startActivity(new Intent(requireContext(), SettingsActivity.class)));
 		binding.list.setLayoutManager(layoutManager);
 		binding.list.setAdapter(adapter);
 		binding.fab.setOnClickListener(v -> openFileLauncher.launch(null));
