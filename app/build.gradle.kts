@@ -25,6 +25,8 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         resValue("string", "app_name", rootProject.name)
+        resValue("string", "app_center", "")
+        resValue("string", "fingerprint", "0")
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
