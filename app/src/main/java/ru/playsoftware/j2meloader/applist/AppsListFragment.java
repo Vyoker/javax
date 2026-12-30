@@ -67,7 +67,10 @@ import com.nononsenseapps.filepicker.FilePickerActivity;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
@@ -127,6 +130,10 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 	private GridLayoutManager layoutManager;
 	private FragmentAppslistBinding binding;
 	private DividerItemDecoration itemDecoration;
+	private int category = 0;
+	private String activeCollection = null;
+	private List<AppItem> allItems = new ArrayList<>();
+	private final GlassChamferDrawable[] catDrawables = new GlassChamferDrawable[4];
 
 	public static AppsListFragment newInstance(Uri data) {
 		AppsListFragment fragment = new AppsListFragment();
@@ -175,20 +182,23 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 				layoutManager.setSpanCount(configuration.screenWidthDp / 90);
 			}
 		});
-		GlassChamferDrawable catGlass = new GlassChamferDrawable();
+		for (int i = 0; i < 4; i++) catDrawables[i] = new GlassChamferDrawable();
+		GlassChamferDrawable catGlass = catDrawables[0];
 		catGlass.setActive(true);
+		binding.catFavorit.setBackground(catDrawables[1]);
+		binding.catTerakhir.setBackground(catDrawables[2]);
+		binding.catKoleksi.setBackground(catDrawables[3]);
 		binding.catSemua.setBackground(catGlass);
 		binding.catSemua.post(new Runnable() {
 			@Override public void run() {
-				catGlass.invalidateSelf();
+				for (GlassChamferDrawable d : catDrawables) if (d != null) d.invalidateSelf();
 				binding.catSemua.postDelayed(this, 50);
 			}
 		});
-		View.OnClickListener soon = v -> Toast.makeText(requireContext(),
-				"Hadir di tahap berikutnya", Toast.LENGTH_SHORT).show();
-		binding.catFavorit.setOnClickListener(soon);
-		binding.catTerakhir.setOnClickListener(soon);
-		binding.catKoleksi.setOnClickListener(soon);
+		binding.catSemua.setOnClickListener(v -> setCategory(0));
+		binding.catFavorit.setOnClickListener(v -> setCategory(1));
+		binding.catTerakhir.setOnClickListener(v -> setCategory(2));
+		binding.catKoleksi.setOnClickListener(v -> showCollections());
 		binding.catAtur.setOnClickListener(v ->
 				startActivity(new Intent(requireContext(), SettingsActivity.class)));
 		binding.list.setLayoutManager(layoutManager);
@@ -203,6 +213,114 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 			searchViewDisposable.dispose();
 		}
 		super.onDestroy();
+	}
+
+
+	private Set<String> favoriteIds() {
+		return new HashSet<>(preferences.getStringSet("javax_favorites", new HashSet<>()));
+	}
+
+	private List<String> recentIds() {
+		String raw = preferences.getString("javax_recent", "");
+		List<String> out = new ArrayList<>();
+		if (!raw.isEmpty()) for (String id : raw.split(",")) out.add(id);
+		return out;
+	}
+
+	private java.util.Map<String, String> collectionMap() {
+		java.util.Map<String, String> map = new java.util.HashMap<>();
+		for (String e : preferences.getStringSet("javax_collections", new HashSet<>())) {
+			int i = e.indexOf('=');
+			if (i > 0) map.put(e.substring(0, i), e.substring(i + 1));
+		}
+		return map;
+	}
+
+	private void setCategory(int cat) {
+		category = cat;
+		if (cat != 3) activeCollection = null;
+		for (int i = 0; i < 4; i++) if (catDrawables[i] != null) catDrawables[i].setActive(i == cat);
+		applyCategory();
+	}
+
+	private void showCollections() {
+		java.util.Map<String, String> map = collectionMap();
+		if (map.isEmpty()) {
+			Toast.makeText(requireContext(),
+				"Belum ada koleksi. Tekan lama game, pilih Masuk Koleksi.",
+				Toast.LENGTH_LONG).show();
+			return;
+		}
+		List<String> names = new ArrayList<>(new HashSet<>(map.values()));
+		java.util.Collections.sort(names);
+		names.add(0, "Semua Koleksi");
+		new AlertDialog.Builder(requireActivity())
+				.setTitle("Koleksi")
+				.setItems(names.toArray(new String[0]), (d, which) -> {
+					activeCollection = which == 0 ? null : names.get(which);
+					setCategory(3);
+				}).show();
+	}
+
+	private void applyCategory() {
+		List<AppItem> out = new ArrayList<>();
+		if (category == 1) {
+			Set<String> fav = favoriteIds();
+			for (AppItem it : allItems) if (fav.contains(String.valueOf(it.getId()))) out.add(it);
+		} else if (category == 2) {
+			for (String id : recentIds())
+				for (AppItem it : allItems)
+					if (String.valueOf(it.getId()).equals(id)) out.add(it);
+		} else if (category == 3) {
+			java.util.Map<String, String> map = collectionMap();
+			for (AppItem it : allItems) {
+				String name = map.get(String.valueOf(it.getId()));
+				if (name != null && (activeCollection == null || activeCollection.equals(name))) out.add(it);
+			}
+		} else {
+			out.addAll(allItems);
+		}
+		adapter.submitList(out);
+		if (out.isEmpty()) {
+			binding.empty.setText(category == 1 ? "Belum ada favorit. Tekan lama game untuk menandai."
+					: category == 2 ? "Belum ada game yang dimainkan."
+					: category == 3 ? "Koleksi ini kosong."
+					: getString(R.string.no_data_for_display));
+			binding.empty.setVisibility(View.VISIBLE);
+		} else {
+			binding.empty.setVisibility(View.GONE);
+		}
+	}
+
+	private void toggleFavorite(AppItem item) {
+		Set<String> fav = favoriteIds();
+		String id = String.valueOf(item.getId());
+		if (fav.contains(id)) { fav.remove(id); Toast.makeText(requireContext(), "Dihapus dari Favorit", Toast.LENGTH_SHORT).show(); }
+		else { fav.add(id); Toast.makeText(requireContext(), "Masuk Favorit", Toast.LENGTH_SHORT).show(); }
+		preferences.edit().putStringSet("javax_favorites", fav).apply();
+		applyCategory();
+	}
+
+	private void assignCollection(AppItem item) {
+		TextInputLayout layout = DialogInputBinding.inflate(getLayoutInflater()).getRoot();
+		EditText editText = Objects.requireNonNull(layout.getEditText());
+		String current = collectionMap().get(String.valueOf(item.getId()));
+		if (current != null) editText.setText(current);
+		new AlertDialog.Builder(requireActivity())
+				.setTitle("Nama Koleksi")
+				.setView(layout)
+				.setPositiveButton(android.R.string.ok, (d, i) -> {
+					String name = editText.getText().toString().trim();
+					java.util.Map<String, String> map = collectionMap();
+					if (name.isEmpty()) map.remove(String.valueOf(item.getId()));
+					else map.put(String.valueOf(item.getId()), name);
+					Set<String> set = new HashSet<>();
+					for (java.util.Map.Entry<String, String> e : map.entrySet()) set.add(e.getKey() + "=" + e.getValue());
+					preferences.edit().putStringSet("javax_collections", set).apply();
+					applyCategory();
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
 	}
 
 	private void alertRename(AppItem item) {
@@ -237,6 +355,11 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 
 	@Override
 	public void onClick(AppItem item) {
+		List<String> recent = recentIds();
+		recent.remove(String.valueOf(item.getId()));
+		recent.add(0, String.valueOf(item.getId()));
+		while (recent.size() > 30) recent.remove(recent.size() - 1);
+		preferences.edit().putString("javax_recent", String.join(",", recent)).apply();
 		Config.startApp(requireContext(), item.getTitle(), item.getPathExt());
 	}
 
@@ -259,7 +382,11 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 	public boolean onContextItemSelected(MenuItem item) {
 		AppItem appItem = ((AppItemLayout.AppItemMenuInfo) Objects.requireNonNull(item.getMenuInfo())).appItem;
 		int itemId = item.getItemId();
-		if (itemId == R.id.action_context_shortcut) {
+		if (itemId == R.id.action_context_favorite) {
+			toggleFavorite(appItem);
+		} else if (itemId == R.id.action_context_collection) {
+			assignCollection(appItem);
+		} else if (itemId == R.id.action_context_shortcut) {
 			AppUtils.addShortcut(requireActivity(), appItem);
 		} else if (itemId == R.id.action_context_rename) {
 			alertRename(appItem);
@@ -382,7 +509,8 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 	}
 
 	private void onDbUpdated(List<AppItem> items) {
-		adapter.submitList(items);
+		allItems = items;
+		applyCategory();
 		if (items.isEmpty()) {
 			String filter = appListViewModel.getAppFilter();
 			if (filter.isEmpty()) {
