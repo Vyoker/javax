@@ -12,6 +12,8 @@
         <item name="android:textColorPrimary">#FFFFFF</item>
         <item name="android:textColorSecondary">#9FB3C8</item>
         <item name="buttonStyle">@style/ButtonStyle</item>
+        <item name="actionBarStyle">@style/JavaxActionBar</item>
+        <item name="actionBarTheme">@style/JavaxActionBarTheme</item>
         <item name="bg_config_card">@drawable/bg_config_card</item>
         <item name="textColorPrimary">@color/text_primary</item>
         <item name="textColorSecondary">@color/text_secondary</item>
@@ -77,5 +79,25 @@
     </style>
 
     <style name="TextViewVendor" parent="Widget.AppCompat.TextView" />
+
+
+    <style name="JavaxActionBar" parent="Widget.AppCompat.ActionBar.Solid">
+        <item name="background">#070B14</item>
+        <item name="titleTextStyle">@style/JavaxActionBarTitle</item>
+    </style>
+
+    <style name="JavaxActionBarTitle" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">#00E5FF</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="JavaxActionBarTheme" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="colorControlNormal">#FFFFFF</item>
+    </style>
+
+    <style name="JavaxFabShape">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">14dp</item>
+    </style>
 
 </resources>

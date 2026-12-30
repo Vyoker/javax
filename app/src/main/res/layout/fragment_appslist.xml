@@ -85,6 +85,7 @@
         android:layout_gravity="end|bottom"
         android:layout_margin="16dp"
         app:backgroundTint="#00B8D9"
+        app:shapeAppearanceOverlay="@style/JavaxFabShape"
         app:srcCompat="@drawable/ic_add_white"
         app:tint="#FFFFFF" />
 </FrameLayout>
