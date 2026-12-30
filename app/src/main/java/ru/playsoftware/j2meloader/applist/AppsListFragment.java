@@ -114,11 +114,18 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 				}
 
 				@Override
-				public Uri parseResult(int resultCode, @Nullable Intent intent) {
+				public java.util.List<Uri> parseResult(int resultCode, @Nullable Intent intent) {
+					java.util.List<Uri> uris = new java.util.ArrayList<>();
 					if (resultCode == Activity.RESULT_OK && intent != null) {
-						return intent.getData();
+						if (intent.getClipData() != null) {
+							for (int i = 0; i < intent.getClipData().getItemCount(); i++) {
+								Uri u = intent.getClipData().getItemAt(i).getUri();
+								if (u != null) uris.add(u);
+							}
+						}
+						if (uris.isEmpty() && intent.getData() != null) uris.add(intent.getData());
 					}
-					return null;
+					return uris;
 				}
 			},
 			this::onActivityResult);
