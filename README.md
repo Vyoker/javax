@@ -1,9 +1,18 @@
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/woesss/JL-Mod?style=plastic)](https://github.com/woesss/JL-Mod/releases/latest)
-[![donate](https://img.shields.io/badge/donate-PayPal-%234D8A99?style=plastic)](https://www.paypal.me/j2meforever)  
+# JAVAX
 
-\[ [RU](README_RU.md) | EN \]  
+**JAVAX by VyokerDEV** — emulator J2ME ringan berbahasa Indonesia untuk HP Android biasa.
+Game Java klasik, hidup lagi.
 
-Unofficial fork of ["J2ME-Loader" (A J2ME emulator for Android)](https://github.com/nikita36078/J2ME-Loader) 
+JAVAX adalah fork dari [JL-Mod](https://github.com/woesss/JL-Mod) oleh Yury Kharchenko,
+yang merupakan fork tidak resmi dari [J2ME Loader](https://github.com/nikita36078/J2ME-Loader)
+oleh Nikita Shakarun. Inti emulator adalah karya mereka; JAVAX menambahkan identitas,
+library XMB cyberpunk, preset perangkat, Save Vault, dan backup di atasnya.
+Lisensi Apache License 2.0, sama seperti proyek asalnya.
+
+> Perhatian: folder kerja JAVAX, JL-Mod, dan J2ME Loader bisa tidak kompatibel.
+> Gunakan folder kerja terpisah dan backup dulu sebelum migrasi.
+
+---
 
 <img src="screenshots/screen01.png" width="240"> <img src="screenshots/screen02.png" width="240"> <img src="screenshots/screen03.png" width="240">
 

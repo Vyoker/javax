@@ -16,5 +16,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "JL-Mod"
+rootProject.name = "JAVAX"
 include(":app", ":dexlib")

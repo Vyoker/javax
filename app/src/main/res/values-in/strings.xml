@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about">Tentang</string>
-    <string name="about_message">Aplikasi ini berfungsi meluncurkan aplikasi dan permainan J2ME di Android.\n</string>
+    <string name="about_message">JAVAX adalah emulator J2ME ringan dari VyokerDEV untuk menjalankan aplikasi dan game Java di Android.\n</string>
     <string name="action_context_delete">Hapus</string>
     <string name="action_context_rename">Ubah nama</string>
     <string name="action_context_shortcut">Buat pintasan</string>
