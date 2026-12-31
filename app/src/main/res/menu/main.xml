@@ -49,6 +49,16 @@
         app:showAsAction="never"
         android:orderInCategory="7" />
     <item
+        android:id="@+id/action_export_backup"
+        android:title="Ekspor Backup"
+        app:showAsAction="never"
+        android:orderInCategory="7" />
+    <item
+        android:id="@+id/action_import_backup"
+        android:title="Impor Backup"
+        app:showAsAction="never"
+        android:orderInCategory="7" />
+    <item
         android:id="@+id/action_save_log"
         android:title="@string/save_log"
         app:showAsAction="never"

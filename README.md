@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/Vyoker/javax/actions/workflows/android.yml"><img src="https://github.com/Vyoker/javax/actions/workflows/android.yml/badge.svg" alt="Build JAVAX"></a>
-  <img src="https://img.shields.io/badge/versi-0.3.7-00E5FF" alt="Versi 0.3.7">
+  <img src="https://img.shields.io/badge/versi-0.3.8-00E5FF" alt="Versi 0.3.8">
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
   <img src="https://img.shields.io/badge/lisensi-Apache%202.0-blue" alt="Lisensi Apache 2.0">
 </p>
@@ -45,6 +45,13 @@ Indonesia.
 - **Terakhir** — game yang baru dimainkan otomatis tercatat
 - Cari dan urutkan koleksi game
 - **Preset Perangkat** sekali ketuk dari tekan lama: Nokia 240×320, Nokia 176×208, Sony Ericsson 240×320, Nokia 128×160, Layar Penuh
+
+### Save Vault dan backup
+- **Save Vault** dari tekan lama game: buat snapshot save (data RMS) manual,
+  pulihkan snapshot kapan saja; snapshot otomatis dibuat sebelum game jalan
+- **Ekspor Backup** ke folder Download (library, konfigurasi, data, vault,
+  favorit/koleksi) dan **Impor Backup** untuk memulihkannya
+- Ini snapshot save, bukan save state
 
 ### Inti emulator (dari JL-Mod / J2ME Loader)
 - Kompatibilitas J2ME luas, termasuk Mascot Capsule 3D
@@ -82,7 +89,7 @@ karena ditandatangani kunci yang sama.
 - [x] A3 lanjutan — Cover kustom
 - [x] A3 lanjutan — Impor library JL-Mod lama
 - [x] A4 — Preset perangkat sekali ketuk (Nokia, Sony Ericsson, layar penuh)
-- [ ] A5 — Save Vault (snapshot save RMS) dan backup
+- [x] A5 — Save Vault (snapshot save RMS) dan backup
 - [ ] A6 — Tes menyeluruh dan rilis Fase A
 
 ## Kredit dan lisensi

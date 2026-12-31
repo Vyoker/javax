@@ -149,6 +149,8 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 	private List<AppItem> allItems = new ArrayList<>();
 	private final GlassChamferDrawable[] catDrawables = new GlassChamferDrawable[4];
 	private AppItem pendingCoverItem;
+	private final ActivityResultLauncher<String> backupLauncher = registerForActivityResult(
+			new ActivityResultContracts.GetContent(), this::onBackupPicked);
 	private final ActivityResultLauncher<String> coverLauncher = registerForActivityResult(
 			new ActivityResultContracts.GetContent(), this::onCoverPicked);
 
@@ -377,6 +379,7 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 		recent.add(0, String.valueOf(item.getId()));
 		while (recent.size() > 30) recent.remove(recent.size() - 1);
 		preferences.edit().putString("javax_recent", String.join(",", recent)).apply();
+		snapshotData(item, "otomatis-sebelum-main", true);
 		Config.startApp(requireContext(), item.getTitle(), item.getPathExt());
 	}
 
@@ -403,6 +406,8 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 			toggleFavorite(appItem);
 		} else if (itemId == R.id.action_context_collection) {
 			assignCollection(appItem);
+		} else if (itemId == R.id.action_context_vault) {
+			showVault(appItem);
 		} else if (itemId == R.id.action_context_preset) {
 			showPresets(appItem);
 		} else if (itemId == R.id.action_context_cover) {
@@ -426,6 +431,155 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 
 
 
+
+
+	private File gameDataDir(AppItem item) {
+		return new File(Config.getDataDir(), new File(item.getPathExt()).getName());
+	}
+
+	private File vaultDir(AppItem item) {
+		return new File(Config.getEmulatorDir() + "/vault", new File(item.getPathExt()).getName());
+	}
+
+	private void snapshotData(AppItem item, String slot, boolean silent) {
+		new Thread(() -> {
+			try {
+				File dest = new File(vaultDir(item), slot);
+				deleteDir(dest);
+				copyDir(gameDataDir(item), dest);
+				if (!silent) requireActivity().runOnUiThread(() ->
+						Toast.makeText(requireContext(), "Snapshot tersimpan: " + slot,
+								Toast.LENGTH_SHORT).show());
+			} catch (IOException ignored) {
+			}
+		}).start();
+	}
+
+	private void deleteDir(File f) {
+		if (!f.exists()) return;
+		File[] children = f.listFiles();
+		if (children != null) for (File c : children) deleteDir(c);
+		f.delete();
+	}
+
+	private void showVault(AppItem item) {
+		File[] slots = vaultDir(item).listFiles(File::isDirectory);
+		java.util.List<String> names = new ArrayList<>();
+		names.add("Buat Snapshot Baru");
+		if (slots != null) {
+			java.util.Arrays.sort(slots, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+			for (File slot : slots) names.add("Pulihkan: " + slot.getName());
+		}
+		new AlertDialog.Builder(requireContext())
+				.setTitle("Save Vault")
+				.setItems(names.toArray(new String[0]), (d, which) -> {
+					if (which == 0) {
+						String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmmss",
+								java.util.Locale.US).format(new java.util.Date());
+						snapshotData(item, stamp, false);
+					} else {
+						File slot = slots[which - 1];
+						new Thread(() -> {
+							try {
+								deleteDir(gameDataDir(item));
+								copyDir(slot, gameDataDir(item));
+								requireActivity().runOnUiThread(() ->
+										Toast.makeText(requireContext(),
+												"Snapshot dipulihkan: " + slot.getName(),
+												Toast.LENGTH_SHORT).show());
+							} catch (IOException ignored) {
+							}
+						}).start();
+					}
+				})
+				.show();
+	}
+
+	private void exportBackup() {
+		Toast.makeText(requireContext(), "Membuat backup...", Toast.LENGTH_SHORT).show();
+		new Thread(() -> {
+			try {
+				File outDir = Environment.getExternalStoragePublicDirectory(
+						Environment.DIRECTORY_DOWNLOADS);
+				String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmmss",
+						java.util.Locale.US).format(new java.util.Date());
+				File out = new File(outDir, "javax-backup-" + stamp + ".zip");
+				try (java.util.zip.ZipOutputStream zip = new java.util.zip.ZipOutputStream(
+						new FileOutputStream(out))) {
+					String base = Config.getEmulatorDir();
+					for (String part : new String[]{"converted", "configs", "data", "vault"}) {
+						zipDir(zip, new File(base, part), part);
+					}
+					zip.putNextEntry(new java.util.zip.ZipEntry("javax-prefs.txt"));
+					String prefs = "favorites=" + preferences.getStringSet("javax_favorites", new HashSet<>())
+							+ "\nrecent=" + preferences.getString("javax_recent", "")
+							+ "\ncollections=" + preferences.getStringSet("javax_collections", new HashSet<>());
+					zip.write(prefs.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+					zip.closeEntry();
+				}
+				requireActivity().runOnUiThread(() -> Toast.makeText(requireContext(),
+						"Backup tersimpan: Download/" + out.getName(), Toast.LENGTH_LONG).show());
+			} catch (IOException e) {
+				requireActivity().runOnUiThread(() -> Toast.makeText(requireContext(),
+						"Gagal membuat backup", Toast.LENGTH_SHORT).show());
+			}
+		}).start();
+	}
+
+	private void zipDir(java.util.zip.ZipOutputStream zip, File dir, String prefix) throws IOException {
+		File[] children = dir.listFiles();
+		if (children == null) return;
+		for (File child : children) {
+			String entry = prefix + "/" + child.getName();
+			if (child.isDirectory()) {
+				zipDir(zip, child, entry);
+			} else {
+				zip.putNextEntry(new java.util.zip.ZipEntry(entry));
+				try (InputStream in = new java.io.FileInputStream(child)) {
+					byte[] buf = new byte[8192];
+					int len;
+					while ((len = in.read(buf)) > 0) zip.write(buf, 0, len);
+				}
+				zip.closeEntry();
+			}
+		}
+	}
+
+	private void onBackupPicked(Uri uri) {
+		if (uri == null) return;
+		Toast.makeText(requireContext(), "Mengimpor backup...", Toast.LENGTH_SHORT).show();
+		new Thread(() -> {
+			int count = 0;
+			try (InputStream in = requireContext().getContentResolver().openInputStream(uri);
+					java.util.zip.ZipInputStream zip = new java.util.zip.ZipInputStream(in)) {
+				java.util.zip.ZipEntry entry;
+				File base = new File(Config.getEmulatorDir());
+				String basePath = base.getCanonicalPath();
+				while ((entry = zip.getNextEntry()) != null) {
+					File dest = new File(base, entry.getName());
+					if (!dest.getCanonicalPath().startsWith(basePath)) continue;
+					if (entry.isDirectory()) {
+						dest.mkdirs();
+					} else {
+						if (dest.getParentFile() != null) dest.getParentFile().mkdirs();
+						try (FileOutputStream out = new FileOutputStream(dest)) {
+							byte[] buf = new byte[8192];
+							int len;
+							while ((len = zip.read(buf)) > 0) out.write(buf, 0, len);
+						}
+						count++;
+					}
+					zip.closeEntry();
+				}
+			} catch (IOException ignored) {
+			}
+			int result = count;
+			requireActivity().runOnUiThread(() -> Toast.makeText(requireContext(),
+					result > 0 ? "Backup terimpor (" + result + " file). Game baru: pakai Impor Library Lama bila belum muncul."
+							: "Gagal mengimpor backup",
+					Toast.LENGTH_LONG).show());
+		}).start();
+	}
 
 	private void importOldLibrary() {
 		Toast.makeText(requireContext(), "Memindai library JL-Mod / J2ME Loader lama...",
