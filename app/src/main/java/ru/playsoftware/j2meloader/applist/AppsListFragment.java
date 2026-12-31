@@ -84,6 +84,8 @@ import io.reactivex.ObservableOnSubscribe;
 import io.reactivex.disposables.Disposable;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.Config;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+import ru.playsoftware.j2meloader.config.ProfilesManager;
 import ru.playsoftware.j2meloader.config.ProfilesActivity;
 import ru.playsoftware.j2meloader.databinding.DialogInputBinding;
 import ru.playsoftware.j2meloader.databinding.FragmentAppslistBinding;
@@ -401,6 +403,8 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 			toggleFavorite(appItem);
 		} else if (itemId == R.id.action_context_collection) {
 			assignCollection(appItem);
+		} else if (itemId == R.id.action_context_preset) {
+			showPresets(appItem);
 		} else if (itemId == R.id.action_context_cover) {
 			pendingCoverItem = appItem;
 			coverLauncher.launch("image/*");
@@ -420,6 +424,38 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 		return true;
 	}
 
+
+
+	private void showPresets(AppItem appItem) {
+		String[] names = {"Nokia 240x320", "Nokia 176x208", "Sony Ericsson 240x320",
+				"Nokia 128x160", "Layar Penuh"};
+		int[][] sizes = {{240, 320}, {176, 208}, {240, 320}, {128, 160}, {0, 0}};
+		new AlertDialog.Builder(requireContext())
+				.setTitle("Preset Perangkat")
+				.setItems(names, (d, which) -> applyPreset(appItem, names[which], sizes[which][0], sizes[which][1]))
+				.show();
+	}
+
+	private void applyPreset(AppItem appItem, String name, int width, int height) {
+		String path = appItem.getPathExt();
+		String dirName = new File(path).getName();
+		File configDir = new File(Config.getConfigsDir(), dirName);
+		configDir.mkdirs();
+		ProfileModel params = ProfilesManager.loadConfig(configDir);
+		if (params == null) params = new ProfileModel(configDir);
+		params.dir = configDir;
+		params.screenWidth = width;
+		params.screenHeight = height;
+		params.screenScaleToFit = true;
+		params.screenKeepAspectRatio = width != 0;
+		params.forceFullscreen = width == 0;
+		params.showKeyboard = true;
+		params.touchInput = true;
+		boolean ok = ProfilesManager.saveConfig(params);
+		Toast.makeText(requireContext(),
+				ok ? "Preset " + name + " terpasang" : "Gagal memasang preset",
+				Toast.LENGTH_SHORT).show();
+	}
 
 	private void onCoverPicked(Uri uri) {
 		if (uri == null || pendingCoverItem == null) return;

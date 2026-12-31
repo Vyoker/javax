@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/Vyoker/javax/actions/workflows/android.yml"><img src="https://github.com/Vyoker/javax/actions/workflows/android.yml/badge.svg" alt="Build JAVAX"></a>
-  <img src="https://img.shields.io/badge/versi-0.3.5-00E5FF" alt="Versi 0.3.5">
+  <img src="https://img.shields.io/badge/versi-0.3.6-00E5FF" alt="Versi 0.3.6">
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
   <img src="https://img.shields.io/badge/lisensi-Apache%202.0-blue" alt="Lisensi Apache 2.0">
 </p>
@@ -43,6 +43,7 @@ Indonesia.
 - **Favorit**, **Koleksi**, dan **Cover Kustom** lewat menu tekan-lama
 - **Terakhir** — game yang baru dimainkan otomatis tercatat
 - Cari dan urutkan koleksi game
+- **Preset Perangkat** sekali ketuk dari tekan lama: Nokia 240×320, Nokia 176×208, Sony Ericsson 240×320, Nokia 128×160, Layar Penuh
 
 ### Inti emulator (dari JL-Mod / J2ME Loader)
 - Kompatibilitas J2ME luas, termasuk Mascot Capsule 3D
@@ -56,7 +57,7 @@ Indonesia.
 
 APK terbaru ada di artefak **JAVAX-apk** pada
 [build GitHub Actions terakhir](https://github.com/Vyoker/javax/actions/workflows/android.yml).
-Pilih `JAVAX_<versi>-arm64-v8a.apk` untuk kebanyakan HP Android modern,
+Pilih `javax-v<versi>-arm64-v8a.apk` untuk kebanyakan HP Android modern,
 atau varian `universal` bila ragu. Update berikutnya bisa instal timpa
 karena ditandatangani kunci yang sama.
 
@@ -79,7 +80,7 @@ karena ditandatangani kunci yang sama.
 - [x] A3 — Favorit, Terakhir, Koleksi, batch install
 - [x] A3 lanjutan — Cover kustom
 - [ ] A3 lanjutan — Impor library JL-Mod lama
-- [ ] A4 — Preset perangkat sekali ketuk (Nokia, Sony Ericsson, layar penuh)
+- [x] A4 — Preset perangkat sekali ketuk (Nokia, Sony Ericsson, layar penuh)
 - [ ] A5 — Save Vault (snapshot save RMS) dan backup
 - [ ] A6 — Tes menyeluruh dan rilis Fase A
 

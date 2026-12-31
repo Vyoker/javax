@@ -22,8 +22,8 @@ android {
         applicationId = "com.vyoker.javax"
         minSdk = rootProject.extra["minSdk"] as Int
         targetSdk = rootProject.extra["targetSdk"] as Int
-        versionCode = 9
-        versionName = "0.3.5"
+        versionCode = 10
+        versionName = "0.3.6"
         resValue("string", "app_name", rootProject.name)
         resValue("string", "app_center", "")
         resValue("string", "fingerprint", "0")
@@ -112,7 +112,7 @@ android {
         }
         outputs.configureEach {
             if (this is com.android.build.gradle.internal.api.BaseVariantOutputImpl) {
-                outputFileName = "${rootProject.name}_$versionName-$dirName.apk"
+                outputFileName = "javax-v$versionName-$dirName.apk"
             }
         }
     }

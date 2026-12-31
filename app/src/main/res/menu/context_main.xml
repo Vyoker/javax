@@ -10,6 +10,9 @@
         android:id="@+id/action_context_cover"
         android:title="Cover Kustom" />
     <item
+        android:id="@+id/action_context_preset"
+        android:title="Preset Perangkat" />
+    <item
         android:id="@+id/action_context_shortcut"
         android:title="@string/action_context_shortcut" />
     <item
