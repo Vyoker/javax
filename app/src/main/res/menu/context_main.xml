@@ -7,6 +7,9 @@
         android:id="@+id/action_context_collection"
         android:title="Masuk Koleksi" />
     <item
+        android:id="@+id/action_context_cover"
+        android:title="Cover Kustom" />
+    <item
         android:id="@+id/action_context_shortcut"
         android:title="@string/action_context_shortcut" />
     <item

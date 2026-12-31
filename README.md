@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/Vyoker/javax/actions/workflows/android.yml"><img src="https://github.com/Vyoker/javax/actions/workflows/android.yml/badge.svg" alt="Build JAVAX"></a>
-  <img src="https://img.shields.io/badge/versi-0.3.4-00E5FF" alt="Versi 0.3.4">
+  <img src="https://img.shields.io/badge/versi-0.3.5-00E5FF" alt="Versi 0.3.5">
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
   <img src="https://img.shields.io/badge/lisensi-Apache%202.0-blue" alt="Lisensi Apache 2.0">
 </p>
@@ -40,7 +40,7 @@ Indonesia.
 ### Library rapi
 - **Batch install** — pilih banyak file JAR/JAD/KJX sekaligus, dialog
   instal muncul satu per satu dari antrean
-- **Favorit** dan **Koleksi** lewat menu tekan-lama
+- **Favorit**, **Koleksi**, dan **Cover Kustom** lewat menu tekan-lama
 - **Terakhir** — game yang baru dimainkan otomatis tercatat
 - Cari dan urutkan koleksi game
 
@@ -77,7 +77,8 @@ karena ditandatangani kunci yang sama.
 - [x] A1 — Identitas JAVAX (package `com.vyoker.javax`)
 - [x] A2 — Library XMB PS3 + cyberpunk
 - [x] A3 — Favorit, Terakhir, Koleksi, batch install
-- [ ] A3 lanjutan — Cover kustom, impor library JL-Mod lama
+- [x] A3 lanjutan — Cover kustom
+- [ ] A3 lanjutan — Impor library JL-Mod lama
 - [ ] A4 — Preset perangkat sekali ketuk (Nokia, Sony Ericsson, layar penuh)
 - [ ] A5 — Save Vault (snapshot save RMS) dan backup
 - [ ] A6 — Tes menyeluruh dan rilis Fase A

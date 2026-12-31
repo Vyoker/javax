@@ -28,6 +28,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -46,6 +48,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContract;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -66,7 +69,9 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.nononsenseapps.filepicker.FilePickerActivity;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -141,6 +146,9 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 	private String activeCollection = null;
 	private List<AppItem> allItems = new ArrayList<>();
 	private final GlassChamferDrawable[] catDrawables = new GlassChamferDrawable[4];
+	private AppItem pendingCoverItem;
+	private final ActivityResultLauncher<String> coverLauncher = registerForActivityResult(
+			new ActivityResultContracts.GetContent(), this::onCoverPicked);
 
 	public static AppsListFragment newInstance(Uri data) {
 		AppsListFragment fragment = new AppsListFragment();
@@ -393,6 +401,9 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 			toggleFavorite(appItem);
 		} else if (itemId == R.id.action_context_collection) {
 			assignCollection(appItem);
+		} else if (itemId == R.id.action_context_cover) {
+			pendingCoverItem = appItem;
+			coverLauncher.launch("image/*");
 		} else if (itemId == R.id.action_context_shortcut) {
 			AppUtils.addShortcut(requireActivity(), appItem);
 		} else if (itemId == R.id.action_context_rename) {
@@ -407,6 +418,32 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 			return super.onContextItemSelected(item);
 		}
 		return true;
+	}
+
+
+	private void onCoverPicked(Uri uri) {
+		if (uri == null || pendingCoverItem == null) return;
+		AppItem target = pendingCoverItem;
+		pendingCoverItem = null;
+		try (InputStream in = requireContext().getContentResolver().openInputStream(uri)) {
+			Bitmap bmp = BitmapFactory.decodeStream(in);
+			if (bmp == null) throw new IOException("gambar tidak terbaca");
+			int max = 512;
+			if (bmp.getWidth() > max || bmp.getHeight() > max) {
+				float scale = Math.min((float) max / bmp.getWidth(), (float) max / bmp.getHeight());
+				bmp = Bitmap.createScaledBitmap(bmp, Math.max(1, Math.round(bmp.getWidth() * scale)),
+						Math.max(1, Math.round(bmp.getHeight() * scale)), true);
+			}
+			File out = new File(target.getImagePathExt());
+			if (out.getParentFile() != null) out.getParentFile().mkdirs();
+			try (FileOutputStream fos = new FileOutputStream(out)) {
+				bmp.compress(Bitmap.CompressFormat.PNG, 100, fos);
+			}
+			adapter.notifyDataSetChanged();
+			Toast.makeText(requireContext(), "Cover kustom terpasang", Toast.LENGTH_SHORT).show();
+		} catch (Exception e) {
+			Toast.makeText(requireContext(), "Gagal memasang cover", Toast.LENGTH_SHORT).show();
+		}
 	}
 
 	@Override
