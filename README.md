@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/Vyoker/javax/actions/workflows/android.yml"><img src="https://github.com/Vyoker/javax/actions/workflows/android.yml/badge.svg" alt="Build JAVAX"></a>
-  <img src="https://img.shields.io/badge/versi-0.3.8-00E5FF" alt="Versi 0.3.8">
+  <img src="https://img.shields.io/badge/versi-0.4.0-00E5FF" alt="Versi 0.4.0">
   <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
   <img src="https://img.shields.io/badge/lisensi-Apache%202.0-blue" alt="Lisensi Apache 2.0">
 </p>
@@ -90,7 +90,13 @@ karena ditandatangani kunci yang sama.
 - [x] A3 lanjutan — Impor library JL-Mod lama
 - [x] A4 — Preset perangkat sekali ketuk (Nokia, Sony Ericsson, layar penuh)
 - [x] A5 — Save Vault (snapshot save RMS) dan backup
-- [ ] A6 — Tes menyeluruh dan rilis Fase A
+- [x] A6 — Tes menyeluruh dan rilis Fase A (v0.4.0)
+
+## Rilis Fase A — v0.4.0
+
+Fase A selesai: identitas JAVAX, library XMB cyberpunk, Favorit/Terakhir/
+Koleksi, batch install, cover kustom, impor library lama, preset perangkat,
+Save Vault, dan backup. Berikutnya Fase B (gameplay) dibahas terpisah.
 
 ## Kredit dan lisensi
 
@@ -104,7 +110,11 @@ karena ditandatangani kunci yang sama.
 
 ## Catatan teknis dari JL-Mod
 
-<img src="screenshots/screen01.png" width="240"> <img src="screenshots/screen02.png" width="240"> <img src="screenshots/screen03.png" width="240">
+<p align="center">
+  <img src="screenshots/screen01.jpg" width="240" alt="Library JAVAX">
+  <img src="screenshots/screen02.jpg" width="240" alt="Menu tekan lama JAVAX">
+  <img src="screenshots/screen03.jpg" width="240" alt="Batch install JAVAX">
+</p>
 
 ### **!!!Attention!!!**
 **Some settings have been changed in the mod. J2ME Loader may not work correctly with games, templates and settings installed or configured by the mod and vice versa. In order not to have to reinstall-reconfigure, it is better to make a backup, copy or not specify the same working directory for the mod and J2ME Loader.**
