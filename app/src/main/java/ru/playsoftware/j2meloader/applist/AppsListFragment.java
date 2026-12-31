@@ -426,6 +426,63 @@ public class AppsListFragment extends Fragment implements MenuProvider, AppsList
 
 
 
+
+	private void importOldLibrary() {
+		Toast.makeText(requireContext(), "Memindai library JL-Mod / J2ME Loader lama...",
+				Toast.LENGTH_SHORT).show();
+		new Thread(() -> {
+			int imported = 0;
+			String[] oldDirs = {"JL-Mod", "J2ME-Loader", "J2ME Loader"};
+			File storage = Environment.getExternalStorageDirectory();
+			for (String oldName : oldDirs) {
+				File converted = new File(storage, oldName + "/converted");
+				File[] games = converted.listFiles();
+				if (games == null) continue;
+				for (File game : games) {
+					if (!game.isDirectory()) continue;
+					if (!new File(game, "res.jar").exists()) continue;
+					File dest = new File(Config.getAppDir(), game.getName());
+					if (dest.exists()) continue;
+					try {
+						copyDir(game, dest);
+						copyDir(new File(storage, oldName + "/configs/" + game.getName()),
+								new File(Config.getConfigsDir(), game.getName()));
+						copyDir(new File(storage, oldName + "/data/" + game.getName()),
+								new File(Config.getDataDir(), game.getName()));
+						appListViewModel.addApp(new AppItem(game.getName(), game.getName(),
+								"Impor " + oldName, ""));
+						imported++;
+					} catch (IOException ignored) {
+					}
+				}
+			}
+			int result = imported;
+			requireActivity().runOnUiThread(() -> Toast.makeText(requireContext(),
+					result > 0 ? result + " game terimpor dari library lama"
+							: "Tidak ada game baru di folder JL-Mod / J2ME-Loader lama",
+					Toast.LENGTH_LONG).show());
+		}).start();
+	}
+
+	private void copyDir(File src, File dest) throws IOException {
+		if (!src.exists()) return;
+		if (src.isDirectory()) {
+			dest.mkdirs();
+			File[] children = src.listFiles();
+			if (children != null) {
+				for (File child : children) copyDir(child, new File(dest, child.getName()));
+			}
+		} else {
+			if (dest.getParentFile() != null) dest.getParentFile().mkdirs();
+			try (InputStream in = new java.io.FileInputStream(src);
+					FileOutputStream out = new FileOutputStream(dest)) {
+				byte[] buf = new byte[8192];
+				int len;
+				while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
+			}
+		}
+	}
+
 	private void showPresets(AppItem appItem) {
 		String[] names = {"Nokia 240x320", "Nokia 176x208", "Sony Ericsson 240x320",
 				"Nokia 128x160", "Layar Penuh"};
