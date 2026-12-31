@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300">
+  <rect width="960" height="300" fill="#070B14"/>
+  <path d="M40 210 C 240 140, 420 260, 640 190 S 900 120, 960 160" fill="none" stroke="#00E5FF" stroke-opacity="0.25" stroke-width="3"/>
+  <path d="M0 250 C 220 190, 460 290, 700 230 S 900 180, 960 210" fill="none" stroke="#FF2D95" stroke-opacity="0.18" stroke-width="3"/>
+  <g transform="translate(70,45)">
+    <path d="M28 0 H182 L210 28 V182 L182 210 H28 L0 182 V28 Z" fill="#0A1220" stroke="#00E5FF" stroke-width="4"/>
+    <path d="M55 52 H160 L144 76 H128 V140 C128 164 112 180 88 180 H72 C54 180 44 168 44 150 V132 H76 V144 C76 150 80 154 88 154 H92 C100 154 104 150 104 140 V76 H72 Z" fill="#FFFFFF"/>
+    <path d="M55 52 H160 L144 76 H72 Z" fill="#00E5FF"/>
+    <path d="M104 84 L88 116 L104 104 Z" fill="#00E5FF"/>
+  </g>
+  <text x="330" y="150" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" font-style="italic" fill="#FFFFFF" letter-spacing="2">JAVA<tspan fill="#00E5FF">X</tspan></text>
+  <text x="336" y="198" font-family="Consolas, monospace" font-size="26" fill="#FF2D95" letter-spacing="4">J2ME SYSTEM // VYOKERDEV</text>
+</svg>

@@ -1,18 +1,98 @@
-# JAVAX
+<p align="center">
+  <img src="assets/logo.svg" alt="JAVAX by VyokerDEV" width="720">
+</p>
 
-**JAVAX by VyokerDEV** — emulator J2ME ringan berbahasa Indonesia untuk HP Android biasa.
-Game Java klasik, hidup lagi.
+<p align="center">
+  <b>Emulator J2ME ringan berbahasa Indonesia untuk HP Android biasa.</b><br>
+  Game Java klasik, hidup lagi — dengan library ala XMB PS3 + cyberpunk.
+</p>
 
-JAVAX adalah fork dari [JL-Mod](https://github.com/woesss/JL-Mod) oleh Yury Kharchenko,
-yang merupakan fork tidak resmi dari [J2ME Loader](https://github.com/nikita36078/J2ME-Loader)
-oleh Nikita Shakarun. Inti emulator adalah karya mereka; JAVAX menambahkan identitas,
-library XMB cyberpunk, preset perangkat, Save Vault, dan backup di atasnya.
-Lisensi Apache License 2.0, sama seperti proyek asalnya.
-
-> Perhatian: folder kerja JAVAX, JL-Mod, dan J2ME Loader bisa tidak kompatibel.
-> Gunakan folder kerja terpisah dan backup dulu sebelum migrasi.
+<p align="center">
+  <a href="https://github.com/Vyoker/javax/actions/workflows/android.yml"><img src="https://github.com/Vyoker/javax/actions/workflows/android.yml/badge.svg" alt="Build JAVAX"></a>
+  <img src="https://img.shields.io/badge/versi-0.3.4-00E5FF" alt="Versi 0.3.4">
+  <img src="https://img.shields.io/badge/platform-Android-3DDC84" alt="Platform Android">
+  <img src="https://img.shields.io/badge/lisensi-Apache%202.0-blue" alt="Lisensi Apache 2.0">
+</p>
 
 ---
+
+## Tentang JAVAX
+
+**JAVAX by VyokerDEV** adalah emulator untuk menjalankan aplikasi dan game
+Java ME (J2ME) klasik — format JAR, JAD, dan KJX — di Android. JAVAX adalah
+fork dari [JL-Mod](https://github.com/woesss/JL-Mod) oleh Yury Kharchenko,
+yang merupakan fork tidak resmi dari
+[J2ME Loader](https://github.com/nikita36078/J2ME-Loader) oleh Nikita
+Shakarun. Inti emulator adalah karya mereka; JAVAX membangun pengalaman
+pengguna baru di atasnya: identitas sendiri, library modern, dan bahasa
+Indonesia.
+
+## Fitur
+
+### Library XMB cyberpunk
+- Menu kategori horizontal ala XMB PS3: **Semua, Favorit, Terakhir,
+  Koleksi, Atur**
+- Panel game sudut potong futuristik, menu terpilih berefek **glass kaca**
+  dengan **garis neon cyan menyala mengitari border seperti ular**
+- Gelombang XMB redup dan scanline cyberpunk di latar
+- Navigasi sentuh dan D-pad gamepad; ketuk sekali memilih, ketuk lagi main
+
+### Library rapi
+- **Batch install** — pilih banyak file JAR/JAD/KJX sekaligus, dialog
+  instal muncul satu per satu dari antrean
+- **Favorit** dan **Koleksi** lewat menu tekan-lama
+- **Terakhir** — game yang baru dimainkan otomatis tercatat
+- Cari dan urutkan koleksi game
+
+### Inti emulator (dari JL-Mod / J2ME Loader)
+- Kompatibilitas J2ME luas, termasuk Mascot Capsule 3D
+- Shader post-processing format PPSSPP
+- Soundbank MIDI DLS/SF2
+- Skin/background dan keyboard virtual yang dapat disesuaikan
+- Pengaturan per game
+- Membangun aplikasi Android dari source aplikasi J2ME (porting MIDlet)
+
+## Unduh
+
+APK terbaru ada di artefak **JAVAX-apk** pada
+[build GitHub Actions terakhir](https://github.com/Vyoker/javax/actions/workflows/android.yml).
+Pilih `JAVAX_<versi>-arm64-v8a.apk` untuk kebanyakan HP Android modern,
+atau varian `universal` bila ragu. Update berikutnya bisa instal timpa
+karena ditandatangani kunci yang sama.
+
+## Cara pakai singkat
+
+1. Pasang APK JAVAX.
+2. Ketuk tombol **+**, pilih satu atau banyak file JAR/JAD/KJX.
+3. Konfirmasi instal satu per satu sampai antrean habis.
+4. Ketuk game untuk memilih, ketuk lagi untuk main.
+5. Tekan lama game untuk Favorit, Koleksi, pengaturan, dan lainnya.
+
+> **Perhatian:** folder kerja JAVAX, JL-Mod, dan J2ME Loader bisa tidak
+> kompatibel. Gunakan folder kerja terpisah dan backup dulu sebelum migrasi.
+
+## Roadmap Fase A
+
+- [x] A0 — Audit dan baseline build
+- [x] A1 — Identitas JAVAX (package `com.vyoker.javax`)
+- [x] A2 — Library XMB PS3 + cyberpunk
+- [x] A3 — Favorit, Terakhir, Koleksi, batch install
+- [ ] A3 lanjutan — Cover kustom, impor library JL-Mod lama
+- [ ] A4 — Preset perangkat sekali ketuk (Nokia, Sony Ericsson, layar penuh)
+- [ ] A5 — Save Vault (snapshot save RMS) dan backup
+- [ ] A6 — Tes menyeluruh dan rilis Fase A
+
+## Kredit dan lisensi
+
+- Inti emulator: [JL-Mod](https://github.com/woesss/JL-Mod) oleh
+  Yury Kharchenko dan [J2ME Loader](https://github.com/nikita36078/J2ME-Loader)
+  oleh Nikita Shakarun.
+- JAVAX: identitas, UI XMB cyberpunk, dan fitur library oleh **VyokerDEV**.
+- Lisensi: [Apache License 2.0](LICENSE), sama seperti proyek asalnya.
+
+---
+
+## Catatan teknis dari JL-Mod
 
 <img src="screenshots/screen01.png" width="240"> <img src="screenshots/screen02.png" width="240"> <img src="screenshots/screen03.png" width="240">
 
