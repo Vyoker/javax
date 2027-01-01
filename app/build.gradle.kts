@@ -22,8 +22,8 @@ android {
         applicationId = "com.vyoker.javax"
         minSdk = rootProject.extra["minSdk"] as Int
         targetSdk = rootProject.extra["targetSdk"] as Int
-        versionCode = 13
-        versionName = "0.4.0"
+        versionCode = 14
+        versionName = "0.4.1"
         resValue("string", "app_name", rootProject.name)
         resValue("string", "app_center", "")
         resValue("string", "fingerprint", "0")
